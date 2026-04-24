@@ -2,6 +2,8 @@ package com.trainerapp.tsukuyomi.entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -19,17 +21,27 @@ public class Users {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message="Name is required")
+    @Size(min=3,max=50)
+    private String username;
 
-    private String name;
-
-    @Column(unique = true, nullable = false)
+    @NotBlank(message="Email is required")
+    @Email(message="Invalid email format")
+    @Column(unique=true,nullable=false)
     private String email;
 
+    @NotBlank(message="Phone is required")
+    @Pattern(
+            regexp="^[0-9]{10}$",
+            message="Phone must be 10 digits"
+    )
     private String phone;
 
-    private String passwordHash;
+    @NotBlank(message="Password required")
+    @Size(min=8,message="Password must be at least 8 chars")
+    private String password;
 
-
+   @NotNull
     @Enumerated(EnumType.STRING)
     private Role role;
 

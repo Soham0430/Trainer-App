@@ -2,6 +2,9 @@ package com.trainerapp.tsukuyomi.entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -29,7 +32,9 @@ public class Reviews {
     @JoinColumn(name="student_id", nullable=false)
     private Users student;
 
-
+    @NotNull
+    @Min(1)
+    @Max(5)
     private Integer rating;
 
 

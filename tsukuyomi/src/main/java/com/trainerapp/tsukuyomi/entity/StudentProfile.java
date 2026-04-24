@@ -25,7 +25,6 @@ public class StudentProfile {
     private Users user;
 
 
-    private String preferredSkills;
 
 
     private LocalDateTime createdAt;
